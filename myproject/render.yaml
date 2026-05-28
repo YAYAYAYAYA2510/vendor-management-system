@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: vendor-management-system
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn myproject.wsgi:application"
