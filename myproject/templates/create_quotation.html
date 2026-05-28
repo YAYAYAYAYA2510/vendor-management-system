@@ -1,0 +1,57 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{%static 'css/main.css'%}">
+</head>
+<body>
+    <h2>Create Vendor Quotation</h2>
+<h3>
+    Vendor:
+    {{ rfq_vendor.vendor.company_name }}
+</h3>
+<h3>
+    RFQ:
+    {{ rfq_vendor.rfq.rfq_number }}
+</h3>
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {{ formset.management_form }}
+    <table border="1">
+        <tr>
+            <th>Part</th>
+            <th>Quantity</th>
+            <th>Quoted Price</th>
+            <th>GST %</th>
+            <th>Lead Time</th>
+        </tr>
+        {% for item_form in formset %}
+        <tr>
+            <td>
+                {{ item_form.part }}
+            </td>
+            <td>
+                {{ item_form.quantity }}
+            </td>
+            <td>
+                {{ item_form.quoted_price }}
+            </td>
+            <td>
+                {{ item_form.gst_percentage }}
+            </td>
+            <td>
+                {{ item_form.lead_time_delays }}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <button type="submit">
+        Submit Quotation
+    </button>
+</form>
+</body>
+</html>

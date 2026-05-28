@@ -1,0 +1,40 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{%static 'css/main.css'%}">
+</head>
+<body>
+    <h2>
+    RFQ Comparison
+</h2>
+<h3>
+    {{ rfq.rfq_number }}
+</h3>
+<table border="1">
+    <tr>
+        <th>Vendor</th>
+        <th>Part</th>
+        <th>Qty</th>
+        <th>Price</th>
+        <th>GST</th>
+        <th>Lead Time</th>
+        <th>Total</th>
+    </tr>
+    {% for row in comparison_data %}
+    <tr>
+        <td>{{ row.vendor }}</td>
+        <td>{{ row.part }}</td>
+        <td>{{ row.quantity }}</td>
+        <td>{{ row.price }}</td>
+        <td>{{ row.gst }}</td>
+        <td>{{ row.delivery }}</td>
+        <td>{{ row.subtotal }}</td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>

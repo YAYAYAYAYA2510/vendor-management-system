@@ -1,0 +1,106 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{%static 'css/main.css'%}">
+</head>
+<body>
+    <h1>Procurement Dashboard</h1>
+<hr>
+<h2>RFQ DETAILS</h2>
+<p>
+    RFQ Number:
+    {{ rfq.rfq_number }}
+</p>
+<p>
+    Title:
+    {{ rfq.title }}
+</p>
+<hr>
+<h2>VENDORS CONTACTED</h2>
+<table border="1">
+<tr>
+    <th>Vendor</th>
+    <th>Status</th>
+</tr>
+{% for rv in rfq_vendors %}
+<tr>
+    <td>
+        {{ rv.vendor.company_name }}
+    </td>
+    <td>
+        {{ rv.status }}
+    </td>
+</tr>
+{% endfor %}
+</table>
+<hr>
+<h2>AI VENDOR RANKING</h2>
+<table border="1">
+<tr>
+    <th>Vendor</th>
+    <th>Price Score</th>
+    <th>Quality Score</th>
+    <th>Delivery Score</th>
+    <th>Overall Score</th>
+    <th>Recommended</th>
+</tr>
+{% for result in ai_results %}
+<tr>
+    <td>
+        {{ result.vendor.company_name }}
+    </td>
+    <td>
+        {{ result.price_score }}
+    </td>
+    <td>
+        {{ result.quality_score }}
+    </td>
+    <td>
+        {{ result.delivery_score }}
+    </td>
+    <td>
+        {{ result.overall_score }}
+    </td>
+    <td>
+        {% if result.recommended %}
+            YES
+        {% else %}
+            NO
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+<hr>
+<h2>GENERATED PURCHASE ORDERS</h2>
+<table border="1">
+<tr>
+    <th>PO Number</th>
+    <th>Vendor</th>
+    <th>Total Amount</th>
+    <th>Status</th>
+</tr>
+{% for po in purchase_orders %}
+<tr>
+    <td>
+        {{ po.po_number }}
+    </td>
+    <td>
+        {{ po.vendor.company_name }}
+    </td>
+    <td>
+        {{ po.total_amount }}
+    </td>
+    <td>
+        {{ po.status }}
+    </td>
+</tr>
+{% endfor %}
+</table>
+<a href="{% url 'index'%}"><button>Home</button></a>
+</body>
+</html>

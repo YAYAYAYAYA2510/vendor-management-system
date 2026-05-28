@@ -1,0 +1,142 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{%static 'css/main.css'%}">
+</head>
+<body>
+    <h1>Vendor Management Dashboard</h1>
+<hr>
+<h2>Add Part</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ part_form.as_p }}
+        <button type="submit" name="part_submit">Save Part</button>
+    </form>
+<hr>
+<h2>Add Vendor</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ vendor_form.as_p }}
+        <button type="submit" name="vendor_submit">Save Vendor</button>
+    </form>
+<hr>
+<h2>Vendor Part Mapping</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ vendor_part_form.as_p }}
+        <button type="submit" name="vendorpart_submit">Save Mapping</button>
+    </form>
+<hr>
+<h2>RFQ</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ rfq_form.as_p }}
+        <button type="submit" name="rfq_submit">Save RFQ</button>
+    </form>
+<hr>
+<h2>RFQ Item Mapping</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ rfq_item_form.as_p }}
+        <button type="submit" name="rfq_item_submit">Save RFQ Item</button>
+    </form>
+<hr>
+<h2>RFQ Vendor Mapping</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ rfq_vendor_form.as_p }}
+        <button type="submit" name="rfq_vendor_submit">Save Mapping</button>
+    </form>
+<hr>
+<h2>Parts</h2>
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Part Name</th>
+</tr>
+{% for part in parts %}
+    <tr>
+        <td>{{ part.id }}</td>
+        <td>{{ part.part_name }}</td>
+    </tr>
+{% endfor %}
+</table>
+<hr>
+<h2>Vendors</h2>
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Company</th>
+</tr>
+{% for vendor in vendors %}
+<tr>
+    <td>{{ vendor.id }}</td>
+    <td>{{ vendor.company_name }}</td>
+</tr>
+{% endfor %}
+</table>
+<hr>
+<h2>Vendor Part Mapping</h2>
+<table border="1">
+<tr>
+    <th>Part</th>
+    <th>Vendor</th>
+</tr>
+{% for vp in vendor_parts %}
+<tr>
+    <td>{{ vp.part.part_name }}</td>
+    <td>{{ vp.vendor.company_name }}</td>
+</tr>
+{% endfor %}
+</table>
+</table>
+<hr>
+<h2>RFQ</h2>
+<table border="1">
+<tr>
+    <th>rfq</th>
+    <th>Status</th>
+</tr>
+{% for rf in rfqs %}
+<tr>
+    <td>{{ rf.rfq_number }}</td>
+    <td>{{ rf.status }}</td>
+</tr>
+{% endfor %}
+</table>
+</table>
+<hr>
+<h2>RFQ Item</h2>
+<table border="1">
+<tr>
+    <th>RFQ</th>
+    <th>Item</th>
+</tr>
+{% for rt in rfq_items %}
+<tr>
+    <td>{{ rt.rfq.rfq_number }}</td>
+    <td>{{ rt.part.part_name }}</td>
+</tr>
+{% endfor %}
+</table>
+</table>
+<hr>
+<h2>rfq vendor Mapping</h2>
+<table border="1">
+<tr>
+    <th>rfq</th>
+    <th>Vendor</th>
+</tr>
+{% for rv in rfq_vendors %}
+<tr>
+    <td>{{ rv.rfq.rfq_number }}</td>
+    <td>{{ rv.vendor.company_name }}</td>
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>

@@ -1,0 +1,91 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{%static 'css/main.css'%}">
+</head>
+<nav>
+    <ul>
+        <li><h5>Vendor management</h5></li>
+    </ul>
+</nav>
+<body>
+    <h1>Vendor Management Dashboard</h1>
+<a href="{% url 'upload_bom_excel' %}">
+    <button>
+        Upload BOM Excel
+    </button>
+</a>
+<a href="{%url 'upload_parts_excel'%}">
+    <button>
+        Upload Parts Excel
+    </button>
+</a>    
+
+<hr>
+<div>
+    <h2>Master Forms</h2>
+    <a href="forms">
+        <button>
+            Create Part
+        </button>
+    </a>
+    <a href="forms">
+        <button>
+            Create Vendor
+        </button>
+    </a>
+    <a href="forms">
+        <button>
+            Create RFQ
+        </button>
+    </a>
+</div>
+<hr>
+<h2>RFQ Vendor Quotations</h2>
+<div>
+<table border="1" id="vendorquotations">
+    <tr>
+        <th>RFQ</th>
+        <th>Vendor</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    {% for rv in rfq_vendors %}
+    <tr>
+        <td>
+            {{ rv.rfq.rfq_number }}
+        </td>
+        <td>
+            {{ rv.vendor.company_name }}
+        </td>
+        <td>
+            {{ rv.status }}
+        </td>
+        <td>
+            <a href="{% url 'create_vendor_quotation' rv.id %}">
+                <button>
+                    Upload Quotation
+                </button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</div>
+<hr>
+<h2>Quotation Comparison</h2>
+<div id="list">
+{% for rfq in rfqs %}
+    <a href="{% url 'quotation_comparison' rfq.id %}">
+        <button>
+            Compare {{ rfq.rfq_number }}
+        </button>
+    </a>
+{% endfor %}
+</div>
+</body>
+</html>

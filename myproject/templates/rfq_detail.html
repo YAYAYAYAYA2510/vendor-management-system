@@ -1,0 +1,31 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{%static 'css/main.css'%}">
+</head>
+<body>
+    <h2>{{ rfq.rfq_number }}</h2>
+<h3>RFQ Items</h3>
+<table border="1">
+<tr>
+    <th>Part</th>
+    <th>Quantity</th>
+</tr>
+{% for item in items %}
+<tr>
+    <td>{{ item.part.part_name }}</td>
+    <td>{{ item.quantity }}</td>
+</tr>
+<a href="{% url 'comparison' rfq.id %}">
+    <button>
+        Compare Quotations
+    </button>
+</a>
+{% endfor %}
+</table>
+</body>
+</html>

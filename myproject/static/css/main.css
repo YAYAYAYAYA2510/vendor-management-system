@@ -1,0 +1,38 @@
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+body{
+    background-color: bisque;
+}
+nav{
+    text-align: center;
+}
+table{
+    text-wrap-style: auto;
+    border: 5px;
+    border-color: black;
+    padding: 10px;
+    margin: 10px;
+}
+.inventory-container{
+    display: grid;
+    gap: 20px;
+    padding: 20px;
+}
+.inventory{
+    border: 5px solid black;
+}
+button{
+    background-color:chartreuse;
+    color:darkred;
+}
+form{
+    padding: 10px;
+    margin: 10px;
+    border: 5px;
+    width: fit-content;
+    align-self: center;
+    text-align: left;
+}

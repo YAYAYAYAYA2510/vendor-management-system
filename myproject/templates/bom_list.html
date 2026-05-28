@@ -1,0 +1,41 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Parts</title>
+    <link rel="stylesheet" href="{%static 'css/main.css'%}">
+</head>
+<body>
+    <h2>BOM List</h2>
+<table border="1">
+    <tr>
+        <th>BOM ID</th>
+        <th>Product</th>
+        <th>Revision</th>
+        <th>Action</th>
+    </tr>
+    {% for bom in boms %}
+    <tr>
+        <td>
+            {{ bom.bom_id }}
+        </td>
+        <td>
+            {{ bom.product_name }}
+        </td>
+        <td>
+            {{ bom.revision_number }}
+        </td>
+        <td>
+            <a href="{% url 'generate_rfq_from_bom' bom.id %}">
+                <button>
+                    Generate RFQ
+                </button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+</body>
+</html>
